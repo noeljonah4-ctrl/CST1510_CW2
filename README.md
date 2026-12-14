@@ -115,7 +115,50 @@ The private secrets.toml file is excluded from GitHub using .gitignore.
 - API keys are stored separately from the source code.
 - Login sessions are managed using Streamlit session state.
 - The local database is excluded from GitHub.
+## Testing
 
+The application includes 11 automated tests using the pytest
+framework. These tests verify authentication, database operations,
+input validation and AI functionality.
+
+### Running the tests
+
+Open the terminal inside the project folder and execute:
+
+```bash
+python -m pytest tests/test_project.py -v
+```
+
+### Test Results
+
+| Test | Result |
+|---|---|
+| User registration and login | PASS |
+| Incorrect password rejection | PASS |
+| Duplicate username rejection | PASS |
+| Password storage verification | PASS |
+| Add, update and delete records | PASS |
+| Search for an existing record | PASS |
+| Invalid database column rejection | PASS |
+| AI summary rows and columns | PASS |
+| AI category counting | PASS |
+| AI question and response handling | PASS |
+| Missing API key handling | PASS |
+
+### Results Summary
+
+- Total tests: 11
+- Tests passed: 11
+- Tests failed: 0
+- Execution time: 3.17 seconds
+- Success rate: 100%
+
+The automated tests use temporary SQLite databases and a simulated
+AI client, allowing testing without an internet connection or
+a live API key.
+
+The automated tests are based on the CST1510 Week 12 laboratory
+materials.
 ## Author
 
 Alito Jonah Noel
