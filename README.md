@@ -1,172 +1,123 @@
+ <div align="center">
+
 # COVID-19 Data Analysis and AI Dashboard
 
-## Project Overview
+**A secure Streamlit application for exploring, managing and analysing global COVID-19 statistics with AI-assisted insights.**
 
-This project is a Python-based web application that allows users
-to explore, analyse and manage global COVID-19 data.
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-The application is designed for students, researchers and individuals
-interested in understanding COVID-19 statistics across different
-countries and continents.
+[GitHub Repository](https://github.com/noeljonah4-ctrl/CST1510_CW2) · [Report a Bug](https://github.com/noeljonah4-ctrl/CST1510_CW2/issues)
 
-It combines database management, user authentication, interactive
-data visualisation and artificial intelligence.
 
-## Data Source
+</div>
 
-The COVID-19 dataset is obtained from the disease.sh API.
+---
 
-https://disease.sh/v3/covid-19/countries
+## About
 
-The dataset includes information about countries, continents,
-confirmed cases, deaths, recoveries, tests, population and active cases.
+This project was developed for CST1510 Coursework Two at Middlesex University. It allows users to explore country-level COVID-19 statistics, including reported cases, through an interactive dashboard and manage records in a SQLite database. The data comes from the [disease.sh COVID-19 countries API](https://disease.sh/v3/covid-19/countries), and users can ask questions through an AI assistant powered by Groq.
 
 ## Features
 
-- User registration and login
-- Password hashing using bcrypt
-- SQLite database storage
-- Data searching and sorting
-- Interactive filtering
-- Statistical dashboard
-- Bar charts and line charts
-- Adding, editing and deleting records
-- AI-powered questions and answers using Groq
-- Session management and logout
+- **Secure login** – registration and sign-in with bcrypt-hashed passwords
+- **SQLite database** – full CRUD using parameterised queries
+- **Data page** – filters, metrics and charts built with Streamlit
+- **AI chat page** – ask questions about the data using Groq
+- **External data** – fetched and loaded automatically from the disease.sh API and saved to `DATA/raw.csv`
 
-## Technologies Used
+## Tech Stack
 
-- Python
-- Streamlit
-- SQLite
-- Pandas
-- Requests
-- Bcrypt
-- OpenAI Python library
-- Groq API
+| Area | Tools |
+|---|---|
+| Language | Python 3.11 |
+| Web app | Streamlit |
+| Database | SQLite |
+| Security | bcrypt, Streamlit secrets |
+| Data | pandas, requests |
+| AI | Groq API (OpenAI-compatible Python client) |
 
-## How to Run the Application
+## Getting Started
 
-### 1. Install the required libraries
+**Prerequisites:** Python 3.11+ and Git.
 
 ```bash
-python -m pip install -r requirements.txt
+git clone https://github.com/noeljonah4-ctrl/CST1510_CW2.git
+cd CST1510_CW2
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python fetch_data.py               # download the data
+python load_data.py                # load it into the database
+streamlit run main.py
 ```
 
-### 2. Fetch the COVID-19 dataset
+### Configuration
 
-```bash
-python fetch_data.py
-```
-
-### 3. Load the dataset into SQLite
-
-```bash
-python load_data.py
-```
-
-### 4. Launch the application
-
-```bash
-python -m streamlit run main.py
-```
-
-Register a new account and log in to access the application.
-
-## AI Assistant Configuration
-
-To enable the Ask AI feature:
-
-1. Obtain an API key from https://console.groq.com.
-2. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`.
-3. Add your API key using the following format.
+API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
 ```toml
-AI_API_KEY = "your-api-key-here"
+AI_API_KEY = "your-groq-api-key"
 ```
 
-4. Restart the application.
+## Usage
 
-The private secrets.toml file is excluded from GitHub using .gitignore.
+1. **Register** a new account and **log in**.
+2. Open the **Data** page to explore, filter and chart the data.
+3. Use the record management functionality to add, edit or delete records.
+4. Open the **Ask AI** page to ask questions about the data.
+
 
 ## Project Structure
 
-| File | Purpose |
-|---|---|
-| fetch_data.py | Retrieves COVID-19 data from the API |
-| load_data.py | Loads data into the SQLite database |
-| main.py | Handles registration and login |
-| app_model/db.py | Manages database connections |
-| app_model/schema.py | Creates database tables |
-| app_model/users.py | Handles user authentication |
-| app_model/records.py | Manages database records |
-| app_model/session.py | Manages login sessions |
-| app_model/ai.py | Handles AI integration and data summaries |
-| pages/1_Data.py | Displays, searches and filters records |
-| pages/2_Dashboard.py | Displays statistics and charts |
-| pages/3_Manage.py | Adds, edits and deletes records |
-| pages/4_Ask_AI.py | Provides the AI chat interface |
-| requirements.txt | Lists required Python libraries |
-
-## Security Features
-
-- Passwords are hashed using bcrypt.
-- Protected pages require authentication.
-- API keys are stored separately from the source code.
-- Login sessions are managed using Streamlit session state.
-- The local database is excluded from GitHub.
-## Testing
-
-The application includes 11 automated tests using the pytest
-framework. These tests verify authentication, database operations,
-input validation and AI functionality.
-
-### Running the tests
-
-Open the terminal inside the project folder and execute:
-
-```bash
-python -m pytest tests/test_project.py -v
+```text
+CST1510_CW2/
+├── main.py              # Streamlit entry point (login / home)
+├── pages/
+│   └── ...              # Data dashboard, record management and Ask AI pages
+├── app_model/
+│   ├── db.py            # Database connection
+│   ├── schema.py        # Table definitions
+│   ├── users.py         # User registration and login
+│   ├── records.py       # CRUD functions for records
+│   └── session.py       # Session and authentication checks
+├── DATA/                # Raw data and SQLite file
+├── fetch_data.py        # Downloads data from the source
+├── load_data.py         # Cleans data and loads it into SQLite
+├── .streamlit/
+│   └── secrets.toml     # API keys (not committed)
+├── auth.py              # Week 9 authentication module
+├── tests/
+│   └── test_project.py  # Automated tests
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-### Test Results
+## Testing
 
-| Test | Result |
-|---|---|
-| User registration and login | PASS |
-| Incorrect password rejection | PASS |
-| Duplicate username rejection | PASS |
-| Password storage verification | PASS |
-| Add, update and delete records | PASS |
-| Search for an existing record | PASS |
-| Invalid database column rejection | PASS |
-| AI summary rows and columns | PASS |
-| AI category counting | PASS |
-| AI question and response handling | PASS |
-| Missing API key handling | PASS |
+Run the automated tests from the project directory:
 
-### Results Summary
+```bash
+python -m pytest
+```
 
-- Total tests: 11
-- Tests passed: 11
-- Tests failed: 0
-- Execution time: 3.17 seconds
-- Success rate: 100%
+## Security
 
-The automated tests use temporary SQLite databases and a simulated
-AI client, allowing testing without an internet connection or
-a live API key.
+- Passwords are hashed and salted with **bcrypt**; plain-text passwords are never stored.
+- All SQL uses **parameterised queries** to prevent SQL injection.
+- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
+- Protected pages check `st.session_state` and redirect logged-out users to the login page.
 
-The automated tests are based on the CST1510 Week 12 laboratory
-materials.
 ## Author
 
-Alito Jonah Noel
+**Alito Jonah Noel** · Student ID: M01131199 · [GitHub](https://github.com/noeljonah4-ctrl)
 
-BSc Cyber Security and Digital Forensics
+BSc Cyber Security and Digital Forensics, Year 1.
+Built for **CST1510**, Middlesex University.
 
-Middlesex University Mauritius
+## Acknowledgements
 
-Module – CST1510
-
-Coursework 2
+- **Data:** [disease.sh – COVID-19 country statistics](https://disease.sh/v3/covid-19/countries)
+- **Libraries:** [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
+- **Generative AI:** Groq powers the application’s AI assistant. ChatGPT was used to assist with preparing this README. Any additional AI assistance during development should be declared accurately.
